@@ -1,5 +1,5 @@
 function validation(name, quantity, price) {
-  if (name === "") {
+   if (name === "" || scientificName === "") {
     return false;
   }
 
