@@ -37,10 +37,11 @@ function displayPlant(plant, first = false) {
 
   button.addEventListener("click", deletePlant);
 
-
   const Modifier = document.createElement("button")
   Modifier.textContent = "Modifier"
   card.appendChild(Modifier)
+
+  Modifier.addEventListener("click", editPlant);
 
   if (plant.image) {
     const image = document.createElement("img");
