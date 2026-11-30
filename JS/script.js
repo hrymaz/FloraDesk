@@ -52,16 +52,21 @@ function addPlant(event) {
   const scientific = document.querySelector("#scientific-name").value.trim();
   const category = document.querySelector("#plant-category").value;
   const exposure = document.querySelector("#plant-exposure").value;
-  const quantity = Number(document.querySelector("#plant-quantity").value);
-  const price = Number(document.querySelector("#plant-price").value);
+  const quantity = document.querySelector("#plant-quantity").value;
+  const price = document.querySelector("#plant-price").value;
+
+  if (validation(name, scientific, quantity, price) === false) {
+    alert("Vérifiez les informations");
+    return;
+  }
 
   const newPlant = {
     name: name,
     scientificName: scientific,
     category: category,
     exposition: exposure,
-    quantity: quantity,
-    price: price
+    quantity: Number(quantity),
+    price: Number(price)
   };
 
   plants.push(newPlant);
@@ -83,4 +88,3 @@ fetch("plants.json")
   .catch((error) => {
     console.log("Erreur :", error);
   });
-  
