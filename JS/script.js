@@ -31,6 +31,12 @@ function displayPlant(plant, first = false) {
   price.textContent = `Prix : ${plant.price} DH`;
   card.appendChild(price);
 
+  const button = document.createElement("button");
+  button.textContent = "Supprimer";
+  card.appendChild(button)
+
+  button.addEventListener("click", deletePlant);
+
   if (plant.image) {
     const image = document.createElement("img");
     image.src = plant.image;
@@ -44,6 +50,8 @@ function displayPlant(plant, first = false) {
     plantsList.appendChild(card);
   }
 }
+
+
 
 function addPlant(event) {
   event.preventDefault();
@@ -66,7 +74,7 @@ function addPlant(event) {
     category: category,
     exposition: exposure,
     quantity: Number(quantity),
-    price: Number(price)
+    price: Number(price),
   };
 
   plants.push(newPlant);
@@ -75,6 +83,7 @@ function addPlant(event) {
 }
 
 form.addEventListener("submit", addPlant);
+
 
 fetch("plants.json")
   .then((response) => response.json())
