@@ -39,6 +39,7 @@ function displayPlant(plant, first = false) {
 
   const Modifier = document.createElement("button")
   Modifier.textContent = "Modifier"
+  Modifier.classList.add("edit-btn")
   card.appendChild(Modifier)
 
   Modifier.addEventListener("click", editPlant);
