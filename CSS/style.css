@@ -121,3 +121,58 @@ h2 {
   background-color: #2b4527;
   color: white;
 }
+
+.inventory-controls {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.inventory-controls input,
+.inventory-controls select {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #cfdcbb;
+  border-radius: 8px;
+  background-color: white;
+  font-size: 15px;
+}
+
+#plants-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.plant-card {
+  background-color: white;
+  border: 1px solid #cfdcbb;
+  border-radius: 12px;
+  padding: 15px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.plant-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 15px rgba(43, 69, 39, 0.12);
+}
+
+.plant-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.plant-card h3 {
+  color: #2b4527;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.plant-card p {
+  color: #55644d;
+  margin-bottom: 5px;
+}
