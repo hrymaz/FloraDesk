@@ -76,3 +76,48 @@ h2 {
   font-weight: bold;
   margin-top: 8px;
 }
+
+#plant-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#plant-form label {
+  color: #2b4527;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+#plant-form input,
+#plant-form select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cfdcbb;
+  border-radius: 8px;
+  background-color: white;
+  font-size: 15px;
+}
+
+#plant-form input:focus,
+#plant-form select:focus {
+  outline: 2px solid #5d8a3a;
+  border-color: #5d8a3a;
+}
+
+#plant-form button {
+  padding: 13px 20px;
+  margin-top: 10px;
+  background-color: #e0a63a;
+  color: #1f2a1c;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#plant-form button:hover {
+  background-color: #2b4527;
+  color: white;
+}
