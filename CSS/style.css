@@ -176,3 +176,29 @@ h2 {
   color: #55644d;
   margin-bottom: 5px;
 }
+
+#weather-info {
+  background-color: #2b4527;
+  color: white;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+#weather-city {
+  color: #dde8cc;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+#weather-temperature {
+  color: #e0a63a;
+  font-size: 36px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+#weather-description {
+  color: #dde8cc;
+  font-size: 16px;
+}
