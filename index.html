@@ -35,9 +35,10 @@
                 </article>
             </div>
         </section>
-        <section id="plant-form-section">
-            <h2>Ajouter une plante</h2>
+        <button type="button" id="toggle-form">Ajouter une plante</button>
 
+        <section id="plant-form-section" hidden>
+            <h2>Ajouter une plante</h2>
             <form id="plant-form">
                 <label for="plant-name">Nom de la plante</label>
                 <input type="text" id="plant-name" required>
@@ -90,10 +91,10 @@
             <div id="plants-list"></div>
         </section>
     </main>
-    <script src="../FloraDesk/JS/validation.js"></script>
-    <script src="../FloraDesk/JS/delete.js"></script>
-    <script src="../FloraDesk/JS/edit.js"></script>
-    <script src="../FloraDesk/JS/script.js"></script>
+    <script src="JS/validation.js"></script>
+    <script src="JS/delete.js"></script>
+    <script src="JS/edit.js"></script>
+    <script type="module" src="JS/script.js"></script>
 </body>
 
 </html>
