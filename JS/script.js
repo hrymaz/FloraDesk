@@ -1,3 +1,4 @@
+import{editPlant } from "./edit.js"
 import{toggleForm} from "./toggle.js"
 
 const form = document.querySelector("#plant-form");
@@ -7,48 +8,54 @@ const plantsList = document.querySelector("#plants-list");
 toggleButton.addEventListener("click", toggleForm);
 
 let plants = [];
+let cardToEdit = null ; 
 
 function displayPlant(plant, first = false) {
   const card = document.createElement("div");
   card.classList.add("plant-card");
+  card.id = plant.id;
 
   const name = document.createElement("h3");
   name.textContent = plant.name;
-  card.appendChild(name);
 
   const scientificName = document.createElement("p");
-  scientificName.textContent = `Nom scientifique : ${plant.scientificName}`;
-  card.appendChild(scientificName);
+  scientificName.textContent = "Nom scientifique : " + plant.scientificName;
 
   const category = document.createElement("p");
-  category.textContent = `Catégorie : ${plant.category}`;
-  card.appendChild(category);
+  category.textContent = "Catégorie : " + plant.category;
 
   const exposition = document.createElement("p");
-  exposition.textContent = `Exposition : ${plant.exposition}`;
-  card.appendChild(exposition);
+  exposition.textContent = "Exposition : " + plant.exposition;
 
   const quantity = document.createElement("p");
-  quantity.textContent = `Quantité : ${plant.quantity}`;
-  card.appendChild(quantity);
+  quantity.textContent = "Quantité : " + plant.quantity;
 
   const price = document.createElement("p");
-  price.textContent = `Prix : ${plant.price} DH`;
-  card.appendChild(price);
+  price.textContent = "Prix : " + plant.price + " DH";
 
   const button = document.createElement("button");
   button.textContent = "Supprimer";
-  card.appendChild(button)
-
   button.addEventListener("click", deletePlant);
 
-  const Modifier = document.createElement("button")
-  Modifier.textContent = "Modifier"
-  Modifier.classList.add("edit-btn")
-  card.appendChild(Modifier)
+  const Modifier = document.createElement("button"); 
 
-  Modifier.addEventListener("click", editPlant);
-  
+  Modifier.textContent = "Modifier";
+  Modifier.classList.add("edit-btn");
+  Modifier.addEventListener("click", (event) => {
+    cardToEdit = editPlant(event);
+  });
+
+  card.append(
+    name,
+    scientificName,
+    category,
+    exposition,
+    quantity,
+    price,
+    button,
+    Modifier
+  );
+
   if (plant.image) {
     const image = document.createElement("img");
     image.src = plant.image;
@@ -59,7 +66,7 @@ function displayPlant(plant, first = false) {
   if (first) {
     plantsList.prepend(card);
   } else {
-    plantsList.appendChild(card);
+    plantsList.append(card);
   }
 }
 
@@ -81,6 +88,7 @@ function addPlant(event) {
   }
 
   const newPlant = {
+    id: Date.now(),
     name: name,
     scientificName: scientific,
     category: category,
@@ -89,8 +97,21 @@ function addPlant(event) {
     price: Number(price),
   };
 
+ if (cardToEdit) {
+  const elements = cardToEdit.children;
+
+  elements[0].textContent = name;
+  elements[1].textContent = "Nom scientifique : " + scientific;
+  elements[2].textContent = "Catégorie : " + category;
+  elements[3].textContent = "Exposition : " + exposure;
+  elements[4].textContent = "Quantité : " + quantity;
+  elements[5].textContent = "Prix : " + price + " DH";
+
+  cardToEdit = null;
+} else {
   plants.push(newPlant);
   displayPlant(newPlant, true);
+}
   form.reset();
 }
 
