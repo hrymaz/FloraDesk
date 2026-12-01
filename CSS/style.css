@@ -11,7 +11,6 @@ body {
     line-height: 1.5;
 }
 
-
 header {
     background-color: #ffffff;
     color: #1f3d2b;
@@ -34,15 +33,13 @@ header p {
     font-size: 14px;
 }
 
-/* Page layout */
 main {
     width: 90%;
     max-width: 1200px;
     margin: 32px auto;
-    display: grid;
-    grid-template-columns: 300px 1fr;
-    gap: 24px;
-    align-items: start;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
 section {
@@ -59,15 +56,14 @@ h2 {
     margin-bottom: 18px;
 }
 
-
 #dashboard {
-    grid-column: 1;
+    width: 100%;
 }
 
 .kpi-container {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
 }
 
 .kpi-card {
@@ -75,32 +71,33 @@ h2 {
     border: 1px solid #e4e9e0;
     border-left: 4px solid #4d8055;
     border-radius: 10px;
-    padding: 15px;
+    padding: 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
 }
 
 .kpi-card h3 {
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 500;
     color: #687568;
 }
 
 .kpi-card p {
-    font-size: 21px;
+    font-size: 22px;
     font-weight: 700;
     color: #1f3d2b;
+    white-space: nowrap;
 }
 
-
 #toggle-form {
+    width: 100%;
     background-color: #2e6f40;
     color: #ffffff;
     border: none;
     border-radius: 8px;
-    padding: 11px 16px;
+    padding: 12px 18px;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
@@ -110,9 +107,11 @@ h2 {
     background-color: #1f3d2b;
 }
 
-
-#plant-form-section {
-    grid-column: 1;
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
 }
 
 #plant-form {
@@ -160,12 +159,6 @@ h2 {
     background-color: #1f3d2b;
 }
 
-
-#inventory {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-}
-
 .inventory-controls {
     display: flex;
     gap: 12px;
@@ -188,7 +181,6 @@ h2 {
     outline: none;
     border-color: #4d8055;
 }
-
 
 #plants-list {
     display: grid;
@@ -247,26 +239,11 @@ h2 {
     background-color: #1f3d2b;
 }
 
-
 @media (max-width: 900px) {
-    main {
-        grid-template-columns: 1fr;
-    }
-
-    #dashboard,
-    #plant-form-section,
-    #inventory {
-        grid-column: 1;
-        grid-row: auto;
-    }
-
-    .kpi-container {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-    }
-
+    .kpi-container,
+    .bottom-grid,
     #plants-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -274,11 +251,6 @@ h2 {
     header {
         align-items: flex-start;
         flex-direction: column;
-    }
-
-    .kpi-container,
-    #plants-list {
-        grid-template-columns: 1fr;
     }
 
     .inventory-controls {
