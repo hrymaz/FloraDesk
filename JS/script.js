@@ -1,5 +1,10 @@
+import{toggleForm} from "./toggle.js"
+
 const form = document.querySelector("#plant-form");
+const toggleButton = document.querySelector("#toggle-form");
 const plantsList = document.querySelector("#plants-list");
+
+toggleButton.addEventListener("click", toggleForm);
 
 let plants = [];
 
@@ -43,7 +48,7 @@ function displayPlant(plant, first = false) {
   card.appendChild(Modifier)
 
   Modifier.addEventListener("click", editPlant);
-
+  
   if (plant.image) {
     const image = document.createElement("img");
     image.src = plant.image;
@@ -95,6 +100,7 @@ form.addEventListener("submit", addPlant);
 fetch("plants.json")
   .then((response) => response.json())
   .then((data) => {
+    console.log(data);
     plants = data.plants;
 
     plants.slice(0, 12).forEach((plant) => {
