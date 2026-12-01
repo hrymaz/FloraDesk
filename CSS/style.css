@@ -1,202 +1,291 @@
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background-color: #f3f6ec;
-  color: #1f2a1c;
-  line-height: 1.6;
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: #f4f6f2;
+    color: #1d261e;
+    line-height: 1.5;
 }
 
+
 header {
-  background-color: #2b4527;
-  color: white;
-  padding: 35px 8%;
-  border-bottom: 5px solid #e0a63a;
+    background-color: #ffffff;
+    color: #1f3d2b;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1px solid #dce3d8;
 }
 
 header h1 {
-  font-size: 32px;
-  margin-bottom: 8px;
+    font-size: 24px;
+    font-weight: 700;
 }
 
 header p {
-  color: #dde8cc;
+    color: #687568;
+    font-size: 14px;
 }
 
+/* Page layout */
 main {
-  width: 90%;
-  max-width: 1100px;
-  margin: 30px auto;
+    width: 90%;
+    max-width: 1200px;
+    margin: 32px auto;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 24px;
+    align-items: start;
 }
 
 section {
-  background-color: #fcfdf8;
-  padding: 20px;
-  margin-bottom: 20px;
-  border: 1px solid #cfdcbb;
-  border-radius: 10px;
+    background-color: #ffffff;
+    border: 1px solid #e0e5dc;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(31, 61, 43, 0.04);
 }
 
 h2 {
-  color: #2b4527;
-  font-size: 22px;
-  margin-bottom: 15px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #dde8cc;
+    color: #1f3d2b;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+
+#dashboard {
+    grid-column: 1;
 }
 
 .kpi-container {
-  display: flex;
-  gap: 15px;
-  flex-wrap: wrap;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .kpi-card {
-  flex: 1;
-  min-width: 180px;
-  background-color: #dde8cc;
-  padding: 18px;
-  border-radius: 10px;
-  border-left: 4px solid #5d8a3a;
+    background-color: #f7f9f5;
+    border: 1px solid #e4e9e0;
+    border-left: 4px solid #4d8055;
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
 }
 
 .kpi-card h3 {
-  color: #55644d;
-  font-size: 14px;
-  font-weight: normal;
+    font-size: 13px;
+    font-weight: 500;
+    color: #687568;
 }
 
 .kpi-card p {
-  color: #2b4527;
-  font-size: 26px;
-  font-weight: bold;
-  margin-top: 5px;
+    font-size: 21px;
+    font-weight: 700;
+    color: #1f3d2b;
+}
+
+
+#toggle-form {
+    background-color: #2e6f40;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#toggle-form:hover {
+    background-color: #1f3d2b;
+}
+
+
+#plant-form-section {
+    grid-column: 1;
 }
 
 #plant-form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 #plant-form label {
-  color: #2b4527;
-  font-weight: bold;
+    font-size: 13px;
+    font-weight: 600;
+    color: #354638;
 }
 
 #plant-form input,
 #plant-form select {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #cfdcbb;
-  border-radius: 6px;
-  background-color: white;
-  font-size: 15px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5c7;
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: #ffffff;
+}
+
+#plant-form input:focus,
+#plant-form select:focus {
+    outline: none;
+    border-color: #4d8055;
+    box-shadow: 0 0 0 3px rgba(77, 128, 85, 0.12);
 }
 
 #plant-form button {
-  padding: 11px 18px;
-  margin-top: 8px;
-  background-color: #e0a63a;
-  color: #1f2a1c;
-  border: none;
-  border-radius: 6px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
+    margin-top: 8px;
+    padding: 11px 16px;
+    background-color: #2e6f40;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
 }
 
 #plant-form button:hover {
-  background-color: #2b4527;
-  color: white;
+    background-color: #1f3d2b;
+}
+
+
+#inventory {
+    grid-column: 2;
+    grid-row: 1 / span 2;
 }
 
 .inventory-controls {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 15px;
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
 }
 
 .inventory-controls input,
 .inventory-controls select {
-  flex: 1;
-  padding: 10px;
-  border: 1px solid #cfdcbb;
-  border-radius: 6px;
-  background-color: white;
-  font-size: 15px;
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #cbd5c7;
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: #ffffff;
 }
 
+.inventory-controls input:focus,
+.inventory-controls select:focus {
+    outline: none;
+    border-color: #4d8055;
+}
+
+
 #plants-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
 }
 
 .plant-card {
-  background-color: white;
-  border: 1px solid #cfdcbb;
-  border-radius: 10px;
-  padding: 14px;
+    border: 1px solid #e0e5dc;
+    border-radius: 12px;
+    padding: 15px;
+    background-color: #fbfcfa;
 }
 
 .plant-card img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  border-radius: 6px;
-  margin-bottom: 10px;
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
 }
 
 .plant-card h3 {
-  color: #2b4527;
-  font-size: 19px;
-  margin-bottom: 6px;
+    font-size: 17px;
+    color: #1f3d2b;
+    margin-bottom: 8px;
 }
 
 .plant-card p {
-  color: #55644d;
-  margin-bottom: 5px;
+    font-size: 13px;
+    color: #687568;
+    margin-bottom: 5px;
 }
 
 .plant-card button {
-  background-color: #c94c4c;
-  color: white;
-  border: none;
-  padding: 8px 14px;
-  border-radius: 5px;
-  font-size: 14px;
-  cursor: pointer;
-  margin-top: 8px;
-  margin-right: 6px;
+    margin-top: 12px;
+    margin-right: 6px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    cursor: pointer;
+    background-color: #d64545;
+    color: #ffffff;
 }
 
 .plant-card button:hover {
-  background-color: #a83232;
+    background-color: #b53232;
 }
 
 .plant-card .edit-btn {
-  background-color: #75965b;
+    background-color: #2e6f40;
 }
 
 .plant-card .edit-btn:hover {
-  background-color: #496b45;
+    background-color: #1f3d2b;
 }
 
-@media (max-width: 768px) {
-  #plants-list {
-    grid-template-columns: 1fr;
-  }
 
-  .inventory-controls {
-    flex-direction: column;
-  }
+@media (max-width: 900px) {
+    main {
+        grid-template-columns: 1fr;
+    }
 
-  .kpi-container {
-    flex-direction: column;
-  }
+    #dashboard,
+    #plant-form-section,
+    #inventory {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .kpi-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    #plants-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .kpi-container,
+    #plants-list {
+        grid-template-columns: 1fr;
+    }
+
+    .inventory-controls {
+        flex-direction: column;
+    }
+
+    section {
+        padding: 16px;
+    }
 }
