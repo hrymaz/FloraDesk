@@ -56,6 +56,7 @@ h2 {
     margin-bottom: 18px;
 }
 
+
 #dashboard {
     width: 100%;
 }
@@ -91,6 +92,7 @@ h2 {
     white-space: nowrap;
 }
 
+
 #toggle-form {
     width: 100%;
     background-color: #2e6f40;
@@ -107,12 +109,14 @@ h2 {
     background-color: #1f3d2b;
 }
 
+
 .bottom-grid {
     display: grid;
     grid-template-columns: 340px minmax(0, 1fr);
     gap: 24px;
     align-items: start;
 }
+
 
 #plant-form {
     display: flex;
@@ -159,6 +163,7 @@ h2 {
     background-color: #1f3d2b;
 }
 
+
 .inventory-controls {
     display: flex;
     gap: 12px;
@@ -182,11 +187,14 @@ h2 {
     border-color: #4d8055;
 }
 
+
 #plants-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    align-items: stretch;
 }
+
 
 .plant-card {
     border: 1px solid #e0e5dc;
@@ -215,6 +223,28 @@ h2 {
     margin-bottom: 5px;
 }
 
+.stock-badge {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-left: 8px;
+    margin-right: 15px;
+}
+
+.stock-green {
+    background-color: #2e9b50;
+}
+
+.stock-yellow {
+    background-color: #e5b323;
+}
+
+.stock-red {
+    background-color: #d94343;
+}
+
+
 .plant-card button {
     margin-top: 12px;
     margin-right: 6px;
@@ -239,10 +269,64 @@ h2 {
     background-color: #1f3d2b;
 }
 
+#weather {
+    width: 100%;
+}
+
+.weather-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.weather-controls label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #354638;
+}
+
+.weather-controls input {
+    flex: 1;
+    min-width: 180px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5c7;
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: #ffffff;
+}
+
+.weather-controls input:focus {
+    outline: none;
+    border-color: #4d8055;
+    box-shadow: 0 0 0 3px rgba(77, 128, 85, 0.12);
+}
+
+#weather-search {
+    padding: 11px 16px;
+    background-color: #2e6f40;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#weather-search:hover {
+    background-color: #1f3d2b;
+}
+
+#weather-result {
+    margin-top: 18px;
+    color: #354638;
+    font-size: 14px;
+}
+
+
 @media (max-width: 900px) {
     .kpi-container,
-    .bottom-grid,
-    #plants-list {
+    .bottom-grid {
         grid-template-columns: minmax(0, 1fr);
     }
 }
@@ -259,5 +343,17 @@ h2 {
 
     section {
         padding: 16px;
+    }
+
+    #plants-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .weather-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .weather-controls input {
+        width: 100%;
     }
 }
