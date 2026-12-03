@@ -7,8 +7,6 @@ import {
     createStockBadge
 } from "./dashboard.js";
 
-
-
 const form = document.querySelector("#plant-form");
 const toggleButton = document.querySelector("#toggle-form");
 const plantsList = document.querySelector("#plants-list");
