@@ -126,30 +126,29 @@ function addPlant(event) {
         price: Number(price)
     };
 
-    if (cardToEdit) {
-        const plantId = String(cardToEdit.id);
-        const index = plants.findIndex((plant) => String(plant.id) === plantId);
+   if (cardToEdit) {
+    const index = plants.findIndex(plant => plant.id == cardToEdit.id);
 
-        if (index !== -1) {
-            plants[index] = {
-                ...plants[index],
-                name: name,
-                scientificName: scientific,
-                category: category,
-                exposition: exposure,
-                quantity: Number(quantity),
-                price: Number(price)
-            };
-        }
+    if (index !== -1) {
+        plants[index].name = name;
+        plants[index].scientificName = scientific;
+        plants[index].category = category;
+        plants[index].exposition = exposure;
+        plants[index].quantity = quantity;
+        plants[index].price = price;
+    }
+        const elements = cardToEdit.querySelectorAll("p");
+        console.log(elements.length);
+        console.log(elements);
 
-        const elements = cardToEdit.children;
-
-        elements[0].textContent = name;
-        elements[1].textContent = "Nom scientifique : " + scientific;
-        elements[2].textContent = "Catégorie : " + category;
-        elements[3].textContent = "Exposition : " + exposure;
-        elements[4].textContent = "Quantité : " + quantity;
-        elements[5].textContent = "Prix : " + price + " DH";
+       
+        elements[0].textContent = "Nom scientifique : " + scientific;
+        elements[1].textContent = "Catégorie : " + category;
+        elements[2].textContent = "Exposition : " + exposure;
+        elements[3].textContent = "Quantité : " + quantity;
+        console.log(elements[4]);
+        elements[4].textContent = "Prix : " + price + " DH";
+        console.log(elements[5]);
 
         const oldBadge = cardToEdit.querySelector(".stock-badge");
         const newBadge = createStockBadge(quantity);
