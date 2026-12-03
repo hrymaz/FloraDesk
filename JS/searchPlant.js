@@ -13,3 +13,4 @@ function searchPlants(plants, valeur, displayPlant, plantsList) {
     });
 }
 
+
