@@ -1,12 +1,13 @@
 import { editPlant } from "./edit.js";
 import { toggleForm } from "./toggle.js";
-
 import {
     updateTotalPlants,
     updateTotalQuantity,
     updateStockValue,
     createStockBadge
 } from "./dashboard.js";
+
+
 
 const form = document.querySelector("#plant-form");
 const toggleButton = document.querySelector("#toggle-form");
@@ -168,6 +169,12 @@ function addPlant(event) {
 }
 
 form.addEventListener("submit", addPlant);
+
+const searchInput = document.querySelector("#search");
+
+searchInput.addEventListener("input", () => {
+    searchPlants(plants, searchInput.value, displayPlant, plantsList);
+});
 
 fetch("plants.json")
     .then((response) => response.json())
