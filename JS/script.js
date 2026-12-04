@@ -6,7 +6,6 @@ import {
     updateStockValue,
     createStockBadge
 } from "./dashboard.js";
-
 const form = document.querySelector("#plant-form");
 const toggleButton = document.querySelector("#toggle-form");
 const plantsList = document.querySelector("#plants-list");
@@ -16,10 +15,10 @@ toggleButton.addEventListener("click", toggleForm);
 let plants = [];
 let cardToEdit = null;
 
-function updateDashboard() {
-    updateTotalPlants(plants);
-    updateTotalQuantity(plants);
-    updateStockValue(plants);
+function updateDashboard(plantsToDisplay = plants ) {
+    updateTotalPlants(plantsToDisplay);
+    updateTotalQuantity(plantsToDisplay);
+    updateStockValue(plantsToDisplay);
 }
 
 function displayPlant(plant, first = false) {
@@ -170,9 +169,30 @@ form.addEventListener("submit", addPlant);
 const searchInput = document.querySelector("#search");
 
 searchInput.addEventListener("input", () => {
-    searchPlants(plants, searchInput.value, displayPlant, plantsList);
+    searchPlants(plants, searchInput.value, displayPlant, plantsList , updateDashboard);
 });
 
+const category = document.querySelector("#category-filter"); 
+
+category.addEventListener("change" , () =>{ 
+  console.log(category);
+  console.log(plants);
+
+        filterPlants(plants, category.value, plantsList , displayPlant , updateDashboard)
+        console.log("Category:", category.value);
+})
+
+const sortFilter = document.querySelector("#sort-filter");
+
+sortFilter.addEventListener("change", () => {
+    const resultats = sortPlants(plants, sortFilter.value);
+
+    plantsList.textContent = "";
+
+    resultats.forEach(plant => {
+        displayPlant(plant);
+    });
+});
 fetch("plants.json")
     .then((response) => response.json())
     .then((data) => {
