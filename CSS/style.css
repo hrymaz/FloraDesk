@@ -165,7 +165,8 @@ h2 {
 
 
 .inventory-controls {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
     margin-bottom: 20px;
 }
@@ -190,7 +191,7 @@ h2 {
 
 #plants-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 20px;
     align-items: stretch;
 }
@@ -337,8 +338,9 @@ h2 {
         flex-direction: column;
     }
 
+    
     .inventory-controls {
-        flex-direction: column;
+        grid-template-columns: 1fr;
     }
 
     section {
