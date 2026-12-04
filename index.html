@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -80,11 +81,7 @@
 
             <div class="weather-controls">
                 <label for="weather-city">Choisir une ville</label>
-                <input
-                    type="text"
-                    id="weather-city"
-                    placeholder="Exemple : Nador"
-                >
+                <input type="text" id="weather-city" placeholder="Exemple : Nador">
                 <button type="button" id="weather-search">Voir la météo</button>
             </div>
 
@@ -106,6 +103,17 @@
                     <option value="Succulente">Succulente</option>
                     <option value="Arbre">Arbre</option>
                     <option value="Fleur">Fleur</option>
+                </select>
+
+               
+                <select id="sort-filter">
+                    <option value="">Trier par</option>
+                    <option value="name-asc">Nom A-Z</option>
+                    <option value="name-desc">Nom Z-A</option>
+                    <option value="price-asc">Prix ↑</option>
+                    <option value="price-desc">Prix ↓</option>
+                    <option value="quantity-asc">Quantité ↑</option>
+                    <option value="quantity-desc">Quantité ↓</option>
                 </select>
             </div>
 
