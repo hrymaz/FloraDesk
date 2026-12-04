@@ -1,3 +1,4 @@
+
 import { editPlant } from "./edit.js";
 import { toggleForm } from "./toggle.js";
 import {
@@ -6,6 +7,7 @@ import {
     updateStockValue,
     createStockBadge
 } from "./dashboard.js";
+
 const form = document.querySelector("#plant-form");
 const toggleButton = document.querySelector("#toggle-form");
 const plantsList = document.querySelector("#plants-list");
@@ -15,7 +17,7 @@ toggleButton.addEventListener("click", toggleForm);
 let plants = [];
 let cardToEdit = null;
 
-function updateDashboard(plantsToDisplay = plants ) {
+function updateDashboard(plantsToDisplay = plants) {
     updateTotalPlants(plantsToDisplay);
     updateTotalQuantity(plantsToDisplay);
     updateStockValue(plantsToDisplay);
@@ -25,6 +27,11 @@ function displayPlant(plant, first = false) {
     const card = document.createElement("div");
     card.classList.add("plant-card");
     card.id = plant.id;
+
+    const image = document.createElement("img");
+    image.src = plant.image || "https://placehold.co/600x400?text=No+Image";
+    image.alt = plant.name;
+    image.classList.add("plant-image");
 
     const name = document.createElement("h3");
     name.textContent = plant.name;
@@ -59,6 +66,7 @@ function displayPlant(plant, first = false) {
     });
 
     card.append(
+        image,
         name,
         scientificName,
         category,
@@ -69,13 +77,6 @@ function displayPlant(plant, first = false) {
         button,
         modifier
     );
-
-    if (plant.image) {
-        const image = document.createElement("img");
-        image.src = plant.image;
-        image.alt = plant.name;
-        card.prepend(image);
-    }
 
     if (first) {
         plantsList.prepend(card);
@@ -89,10 +90,15 @@ function deletePlant(event) {
 
     if (!card) return;
 
-    const confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?");
+    const confirmation = confirm(
+        "Voulez-vous vraiment supprimer cette plante ?"
+    );
 
     if (confirmation) {
-        plants = plants.filter((plant) => String(plant.id) !== card.id);
+        plants = plants.filter(
+            (plant) => String(plant.id) !== card.id
+        );
+
         card.remove();
         updateDashboard();
     }
@@ -120,32 +126,31 @@ function addPlant(event) {
         category: category,
         exposition: exposure,
         quantity: Number(quantity),
-        price: Number(price)
+        price: Number(price),
+        image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b"
     };
 
-   if (cardToEdit) {
-    const index = plants.findIndex(plant => plant.id == cardToEdit.id);
+    if (cardToEdit) {
+        const index = plants.findIndex(
+            plant => plant.id == cardToEdit.id
+        );
 
-    if (index !== -1) {
-        plants[index].name = name;
-        plants[index].scientificName = scientific;
-        plants[index].category = category;
-        plants[index].exposition = exposure;
-        plants[index].quantity = quantity;
-        plants[index].price = price;
-    }
+        if (index !== -1) {
+            plants[index].name = name;
+            plants[index].scientificName = scientific;
+            plants[index].category = category;
+            plants[index].exposition = exposure;
+            plants[index].quantity = Number(quantity);
+            plants[index].price = Number(price);
+        }
+
         const elements = cardToEdit.querySelectorAll("p");
-        console.log(elements.length);
-        console.log(elements);
 
-       
         elements[0].textContent = "Nom scientifique : " + scientific;
         elements[1].textContent = "Catégorie : " + category;
         elements[2].textContent = "Exposition : " + exposure;
         elements[3].textContent = "Quantité : " + quantity;
-        console.log(elements[4]);
         elements[4].textContent = "Prix : " + price + " DH";
-        console.log(elements[5]);
 
         const oldBadge = cardToEdit.querySelector(".stock-badge");
         const newBadge = createStockBadge(quantity);
@@ -155,6 +160,7 @@ function addPlant(event) {
         }
 
         cardToEdit = null;
+
     } else {
         plants.push(newPlant);
         displayPlant(newPlant, true);
@@ -169,18 +175,26 @@ form.addEventListener("submit", addPlant);
 const searchInput = document.querySelector("#search");
 
 searchInput.addEventListener("input", () => {
-    searchPlants(plants, searchInput.value, displayPlant, plantsList , updateDashboard);
+    searchPlants(
+        plants,
+        searchInput.value,
+        displayPlant,
+        plantsList,
+        updateDashboard
+    );
 });
 
-const category = document.querySelector("#category-filter"); 
+const category = document.querySelector("#category-filter");
 
-category.addEventListener("change" , () =>{ 
-  console.log(category);
-  console.log(plants);
-
-        filterPlants(plants, category.value, plantsList , displayPlant , updateDashboard)
-        console.log("Category:", category.value);
-})
+category.addEventListener("change", () => {
+    filterPlants(
+        plants,
+        category.value,
+        plantsList,
+        displayPlant,
+        updateDashboard
+    );
+});
 
 const sortFilter = document.querySelector("#sort-filter");
 
@@ -193,17 +207,24 @@ sortFilter.addEventListener("change", () => {
         displayPlant(plant);
     });
 });
+
 fetch("plants.json")
-    .then((response) => response.json())
-    .then((data) => {
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Erreur lors du chargement des plantes");
+        }
+
+        return response.json();
+    })
+    .then(data => {
         plants = data.plants;
 
-        plants.slice(0, 50).forEach((plant) => {
+        plants.slice(0, 6).forEach(plant => {
             displayPlant(plant);
         });
 
         updateDashboard();
     })
-    .catch((error) => {
+    .catch(error => {
         console.log("Erreur :", error);
     });

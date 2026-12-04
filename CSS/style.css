@@ -1,361 +1,253 @@
+
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    font-family: system-ui, -apple-system, sans-serif;
-    background-color: #f4f6f2;
-    color: #1d261e;
-    line-height: 1.5;
+  font-family: Arial, sans-serif;
+  background: #f3f7f2;
+  color: #263629;
+  line-height: 1.6;
 }
 
 header {
-    background-color: #ffffff;
-    color: #1f3d2b;
-    padding: 18px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    border-bottom: 1px solid #dce3d8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px 5%;
+  background: #245c35;
+  color: white;
 }
 
 header h1 {
-    font-size: 24px;
-    font-weight: 700;
+  font-size: 24px;
 }
 
 header p {
-    color: #687568;
-    font-size: 14px;
+  color: #e0eee2;
 }
 
 main {
-    width: 90%;
-    max-width: 1200px;
-    margin: 32px auto;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+  width: 92%;
+  max-width: 1200px;
+  margin: 28px auto;
 }
 
 section {
-    background-color: #ffffff;
-    border: 1px solid #e0e5dc;
-    border-radius: 14px;
-    padding: 22px;
-    box-shadow: 0 3px 12px rgba(31, 61, 43, 0.04);
+  margin-bottom: 22px;
+  padding: 22px;
+  background: white;
+  border: 1px solid #d8e2d7;
+  border-radius: 12px;
 }
 
 h2 {
-    color: #1f3d2b;
-    font-size: 19px;
-    margin-bottom: 18px;
-}
-
-
-#dashboard {
-    width: 100%;
+  margin-bottom: 16px;
+  color: #245c35;
 }
 
 .kpi-container {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .kpi-card {
-    background-color: #f7f9f5;
-    border: 1px solid #e4e9e0;
-    border-left: 4px solid #4d8055;
-    border-radius: 10px;
-    padding: 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
+  padding: 16px;
+  background: #edf5ed;
+  border-radius: 8px;
 }
 
 .kpi-card h3 {
-    font-size: 13.5px;
-    font-weight: 500;
-    color: #687568;
+  color: #526653;
+  font-size: 14px;
 }
 
 .kpi-card p {
-    font-size: 22px;
-    font-weight: 700;
-    color: #1f3d2b;
-    white-space: nowrap;
+  margin-top: 5px;
+  color: #245c35;
+  font-size: 22px;
+  font-weight: bold;
 }
 
+#toggle-form,
+#plant-form button,
+.plant-card button,
+#weather-search {
+  padding: 10px 15px;
+  background: #2e7542;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #205a32;
+}
 
 #toggle-form {
-    width: 100%;
-    background-color: #2e6f40;
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    padding: 12px 18px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
+  width: 100%;
 }
-
-#toggle-form:hover {
-    background-color: #1f3d2b;
-}
-
 
 .bottom-grid {
-    display: grid;
-    grid-template-columns: 340px minmax(0, 1fr);
-    gap: 24px;
-    align-items: start;
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) 2fr;
+  gap: 22px;
+  align-items: start;
 }
-
 
 #plant-form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-#plant-form label {
-    font-size: 13px;
-    font-weight: 600;
-    color: #354638;
+#plant-form label,
+.weather-controls label {
+  color: #354638;
+  font-weight: bold;
 }
 
-#plant-form input,
-#plant-form select {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid #cbd5c7;
-    border-radius: 8px;
-    font-size: 14px;
-    background-color: #ffffff;
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #bdcdbd;
+  border-radius: 7px;
+  font: inherit;
 }
 
-#plant-form input:focus,
-#plant-form select:focus {
-    outline: none;
-    border-color: #4d8055;
-    box-shadow: 0 0 0 3px rgba(77, 128, 85, 0.12);
+input:focus,
+select:focus {
+  outline: 2px solid #83b58a;
 }
-
-#plant-form button {
-    margin-top: 8px;
-    padding: 11px 16px;
-    background-color: #2e6f40;
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-#plant-form button:hover {
-    background-color: #1f3d2b;
-}
-
 
 .inventory-controls {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
 }
-
-.inventory-controls input,
-.inventory-controls select {
-    flex: 1;
-    min-width: 0;
-    padding: 10px 12px;
-    border: 1px solid #cbd5c7;
-    border-radius: 8px;
-    font-size: 14px;
-    background-color: #ffffff;
-}
-
-.inventory-controls input:focus,
-.inventory-controls select:focus {
-    outline: none;
-    border-color: #4d8055;
-}
-
 
 #plants-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 20px;
-    align-items: stretch;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 18px;
 }
 
-
 .plant-card {
-    border: 1px solid #e0e5dc;
-    border-radius: 12px;
-    padding: 15px;
-    background-color: #fbfcfa;
+  min-width: 0;
+  padding: 15px;
+  background: #f8faf7;
+  border: 1px solid #d8e2d7;
+  border-radius: 10px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .plant-card img {
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
-    border-radius: 8px;
-    margin-bottom: 12px;
+  display: block;
+  width: 100%;
+  height: 180px;
+  margin-bottom: 12px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+  border: 1px solid #d8e2d7;
+  transition: transform 0.3s ease;
+}
+
+.plant-card:hover img {
+  transform: scale(1.02);
 }
 
 .plant-card h3 {
-    font-size: 17px;
-    color: #1f3d2b;
-    margin-bottom: 8px;
+  margin-bottom: 8px;
+  color: #245c35;
 }
 
 .plant-card p {
-    font-size: 13px;
-    color: #687568;
-    margin-bottom: 5px;
+  margin-bottom: 6px;
+  color: #526653;
 }
-
-.stock-badge {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    margin-left: 8px;
-    margin-right: 15px;
-}
-
-.stock-green {
-    background-color: #2e9b50;
-}
-
-.stock-yellow {
-    background-color: #e5b323;
-}
-
-.stock-red {
-    background-color: #d94343;
-}
-
 
 .plant-card button {
-    margin-top: 12px;
-    margin-right: 6px;
-    padding: 8px 12px;
-    border: none;
-    border-radius: 7px;
-    font-size: 13px;
-    cursor: pointer;
-    background-color: #d64545;
-    color: #ffffff;
-}
-
-.plant-card button:hover {
-    background-color: #b53232;
+  margin: 8px 6px 0 0;
 }
 
 .plant-card .edit-btn {
-    background-color: #2e6f40;
+  background: #4b8755;
 }
 
-.plant-card .edit-btn:hover {
-    background-color: #1f3d2b;
+.stock-badge {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 0 8px;
+  border-radius: 50%;
 }
 
-#weather {
-    width: 100%;
+.stock-green {
+  background: #2e9b50;
+}
+
+.stock-yellow {
+  background: #e5b323;
+}
+
+.stock-red {
+  background: #d94343;
 }
 
 .weather-controls {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.weather-controls label {
-    font-size: 13px;
-    font-weight: 600;
-    color: #354638;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .weather-controls input {
-    flex: 1;
-    min-width: 180px;
-    padding: 10px 12px;
-    border: 1px solid #cbd5c7;
-    border-radius: 8px;
-    font-size: 14px;
-    background-color: #ffffff;
-}
-
-.weather-controls input:focus {
-    outline: none;
-    border-color: #4d8055;
-    box-shadow: 0 0 0 3px rgba(77, 128, 85, 0.12);
-}
-
-#weather-search {
-    padding: 11px 16px;
-    background-color: #2e6f40;
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-#weather-search:hover {
-    background-color: #1f3d2b;
+  flex: 1 1 220px;
 }
 
 #weather-result {
-    margin-top: 18px;
-    color: #354638;
-    font-size: 14px;
+  margin-top: 16px;
+  overflow-wrap: anywhere;
 }
 
+@media (max-width: 750px) {
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
 
-@media (max-width: 900px) {
-    .kpi-container,
-    .bottom-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
+  .kpi-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-@media (max-width: 600px) {
-    header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
+@media (max-width: 520px) {
+  main {
+    width: 94%;
+    margin: 18px auto;
+  }
 
-    
-    .inventory-controls {
-        grid-template-columns: 1fr;
-    }
+  section {
+    padding: 16px;
+  }
 
-    section {
-        padding: 16px;
-    }
+  .kpi-container,
+  .inventory-controls {
+    grid-template-columns: 1fr;
+  }
 
-    #plants-list {
-        grid-template-columns: minmax(0, 1fr);
-    }
-    .weather-controls {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .weather-controls input {
-        width: 100%;
-    }
+  .weather-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
 }
