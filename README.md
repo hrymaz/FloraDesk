@@ -58,16 +58,15 @@ FloraDesk/
 ├── plants.json
 ├── CSS/
 │   └── style.css
-├── JS/
-│   ├── dashboard.js
-│   ├── delete.js
-│   ├── edit.js
-│   ├── script.js
-│   ├── searchPlant.js
-│   ├── toggle.js
-│   ├── validation.js
-│   └── weather.js
-└── floradesk-dashboard-screenshot.svg
+└── JS/
+    ├── dashboard.js
+    ├── delete.js
+    ├── edit.js
+    ├── script.js
+    ├── searchPlant.js
+    ├── toggle.js
+    ├── validation.js
+    └── weather.js
 ```
 
 ---
