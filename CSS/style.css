@@ -148,6 +148,7 @@ select:focus {
 }
 
 .plant-card button {
+    background-color: #d94343;
     margin: 8px 6px 0 0;
 }
 
