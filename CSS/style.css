@@ -1,258 +1,205 @@
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #f3f7f2;
-  color: #263629;
-  line-height: 1.6;
+    font-family: Arial, sans-serif;
+    background: #f3f7f2;
+    color: #263629;
+    line-height: 1.6;
 }
 
 header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 20px 5%;
-  background: #245c35;
-  color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 5%;
+    background: #245c35;
+    color: white;
 }
 
 header h1 {
-  font-size: 24px;
-}
-
-header p {
-  color: #e0eee2;
+    font-size: 24px;
 }
 
 main {
-  width: 92%;
-  max-width: 1200px;
-  margin: 28px auto;
+    width: 92%;
+    max-width: 1200px;
+    margin: 28px auto;
 }
 
 section {
-  margin-bottom: 22px;
-  padding: 22px;
-  background: white;
-  border: 1px solid #d8e2d7;
-  border-radius: 12px;
+    background: white;
+    padding: 20px;
+    margin-bottom: 22px;
+    border: 1px solid #d8e2d7;
+    border-radius: 10px;
 }
 
 h2 {
-  margin-bottom: 16px;
-  color: #245c35;
+    color: #245c35;
+    margin-bottom: 15px;
 }
 
 .kpi-container {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
 }
 
 .kpi-card {
-  padding: 16px;
-  background: #edf5ed;
-  border-radius: 8px;
-}
-
-.kpi-card h3 {
-  color: #526653;
-  font-size: 14px;
+    background: #edf5ed;
+    padding: 15px;
+    border-radius: 8px;
 }
 
 .kpi-card p {
-  margin-top: 5px;
-  color: #245c35;
-  font-size: 22px;
-  font-weight: bold;
+    color: #245c35;
+    font-size: 22px;
+    font-weight: bold;
 }
 
-#toggle-form,
-#plant-form button,
-.plant-card button,
-#weather-search {
-  padding: 10px 15px;
-  background: #2e7542;
-  color: white;
-  border: none;
-  border-radius: 7px;
-  cursor: pointer;
+button {
+    padding: 10px 15px;
+    background: #2e7542;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
 }
 
 button:hover {
-  background: #205a32;
+    background: #205a32;
 }
 
 #toggle-form {
-  width: 100%;
+    width: 100%;
 }
 
 .bottom-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 22px;
-  align-items: start;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+    align-items: start;
 }
 
 #plant-form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-#plant-form label,
-.weather-controls label {
-  color: #354638;
-  font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 input,
 select {
-  width: 100%;
-  min-width: 0;
-  padding: 10px 12px;
-  border: 1px solid #bdcdbd;
-  border-radius: 7px;
-  font: inherit;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bdcdbd;
+    border-radius: 7px;
+    font: inherit;
 }
 
 input:focus,
 select:focus {
-  outline: 2px solid #83b58a;
+    outline: 2px solid #83b58a;
 }
 
 .inventory-controls {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 18px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
 }
 
 #plants-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 15px;
 }
 
 .plant-card {
-  min-width: 0;
-  padding: 15px;
-  background: #f8faf7;
-  border: 1px solid #d8e2d7;
-  border-radius: 10px;
-  overflow: hidden;
-  overflow-wrap: anywhere;
+    background: #f8faf7;
+    padding: 15px;
+    border: 1px solid #d8e2d7;
+    border-radius: 10px;
+    overflow: hidden;
+    overflow-wrap: anywhere;
 }
 
 .plant-card img {
-  display: block;
-  width: 100%;
-  height: 180px;
-  margin-bottom: 12px;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 10px;
-  border: 1px solid #d8e2d7;
-  transition: transform 0.3s ease;
-}
-
-.plant-card:hover img {
-  transform: scale(1.02);
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
 }
 
 .plant-card h3 {
-  margin-bottom: 8px;
-  color: #245c35;
+    color: #245c35;
+    margin-bottom: 8px;
 }
 
 .plant-card p {
-  margin-bottom: 6px;
-  color: #526653;
+    margin-bottom: 6px;
+    color: #526653;
 }
 
 .plant-card button {
-  margin: 8px 6px 0 0;
+    margin: 8px 6px 0 0;
 }
 
 .plant-card .edit-btn {
-  background: #4b8755;
+    background: #4b8755;
 }
 
 .stock-badge {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin: 0 8px;
-  border-radius: 50%;
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin: 0 8px;
+    border-radius: 50%;
 }
 
 .stock-green {
-  background: #2e9b50;
+    background: #2e9b50;
 }
 
 .stock-yellow {
-  background: #e5b323;
+    background: #e5b323;
 }
 
 .stock-red {
-  background: #d94343;
+    background: #d94343;
 }
 
 .weather-controls {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
-.weather-controls label {
-  font-size: 16px;
-}
-
-.weather-controls input {
-  width: 100%;
-  height: 48px;
-  padding: 10px 12px;
-  font-size: 16px;
-  flex: none;
-}
-
+.weather-controls input,
 .weather-controls button {
-  width: 100%;
-  min-height: 48px;
+    width: 100%;
 }
-
 
 @media (max-width: 750px) {
-  .bottom-grid {
-    grid-template-columns: 1fr;
-  }
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
 
-  .kpi-container {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+    .kpi-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 @media (max-width: 520px) {
-  .kpi-container,
-  .inventory-controls,
-  #plants-list {
-    grid-template-columns: 1fr;
-  }
-
-  .weather-controls {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .weather-controls input,
-  .weather-controls button {
-    width: 100%;
-  }
+    .kpi-container,
+    .inventory-controls,
+    #plants-list {
+        grid-template-columns: 1fr;
+    }
 }
