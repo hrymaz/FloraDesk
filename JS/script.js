@@ -137,12 +137,12 @@ function addPlant(event) {
             price: Number(price)
         };
 
-        plants.push(newPlant);
+        plants.unshift(newPlant);
     }
 
     plantsList.textContent = "";
 
-    plants.slice(0, 6).forEach(plant => displayPlant(plant));
+    plants.slice(0, 8).forEach(plant => displayPlant(plant));
 
     updateDashboard();
     form.reset();
@@ -197,7 +197,7 @@ fetch("plants.json")
     .then(data => {
         plants = data.plants;
 
-        plants.slice(0, 6).forEach(plant => {
+        plants.slice(0, 8).forEach(plant => {
             displayPlant(plant);
         });
 
