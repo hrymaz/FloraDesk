@@ -107,64 +107,42 @@ function deletePlant(event) {
 function addPlant(event) {
     event.preventDefault();
 
-    const name = document.querySelector("#plant-name").value.trim();
-    const scientific = document.querySelector("#scientific-name").value.trim();
+    const name = document.querySelector("#plant-name").value;
+    const scientific = document.querySelector("#scientific-name").value;
     const category = document.querySelector("#plant-category").value;
     const exposure = document.querySelector("#plant-exposure").value;
     const quantity = document.querySelector("#plant-quantity").value;
     const price = document.querySelector("#plant-price").value;
 
-    if (validation(name, scientific, quantity, price) === false) {
-        alert("Vérifiez les informations");
-        return;
-    }
-
-    const newPlant = {
-        id: Date.now(),
-        name: name,
-        scientificName: scientific,
-        category: category,
-        exposition: exposure,
-        quantity: Number(quantity),
-        price: Number(price),
-        image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b"
-    };
-
     if (cardToEdit) {
-        const index = plants.findIndex(
-            plant => plant.id == cardToEdit.id
-        );
+        const plant = plants.find(item => item.id == cardToEdit.id);
 
-        if (index !== -1) {
-            plants[index].name = name;
-            plants[index].scientificName = scientific;
-            plants[index].category = category;
-            plants[index].exposition = exposure;
-            plants[index].quantity = Number(quantity);
-            plants[index].price = Number(price);
-        }
-
-        const elements = cardToEdit.querySelectorAll("p");
-
-        elements[0].textContent = "Nom scientifique : " + scientific;
-        elements[1].textContent = "Catégorie : " + category;
-        elements[2].textContent = "Exposition : " + exposure;
-        elements[3].textContent = "Quantité : " + quantity;
-        elements[4].textContent = "Prix : " + price + " DH";
-
-        const oldBadge = cardToEdit.querySelector(".stock-badge");
-        const newBadge = createStockBadge(quantity);
-
-        if (oldBadge) {
-            oldBadge.replaceWith(newBadge);
-        }
+        plant.name = name;
+        plant.scientificName = scientific;
+        plant.category = category;
+        plant.exposition = exposure;
+        plant.quantity = Number(quantity);
+        plant.price = Number(price);
 
         cardToEdit = null;
 
     } else {
+        const newPlant = {
+            id: Date.now(),
+            name,
+            scientificName: scientific,
+            category,
+            exposition: exposure,
+            quantity: Number(quantity),
+            price: Number(price)
+        };
+
         plants.push(newPlant);
-        displayPlant(newPlant, true);
     }
+
+    plantsList.textContent = "";
+
+    plants.slice(0, 6).forEach(plant => displayPlant(plant));
 
     updateDashboard();
     form.reset();
