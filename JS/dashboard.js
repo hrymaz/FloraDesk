@@ -16,7 +16,7 @@ export function updateStockValue(plants) {
     const total = plants.reduce((sum , plant) => {
          return sum + Number(plant.quantity) * Number(plant.price)
     }, 0) ;
-    stockValue.textContent = `${total} DH` ;
+    stockValue.textContent = total + "DH" ;
 }
 
 export  function getStockStatus(quantity) {
