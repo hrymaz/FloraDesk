@@ -1,30 +1,22 @@
 
-function searchPlants(plants, valeur, displayPlant, plantsList, updateDashboard) {
-    try {
-        const recherche = valeur.trim().toLowerCase();
+function searchPlants(plants, valeur, displayPlant, plantsList) {
+    const recherche = valeur.toLowerCase().trim();
 
-        const resultats = plants.filter(plant =>
-            plant.name.toLowerCase().includes(recherche) ||
-            plant.scientificName.toLowerCase().includes(recherche)
-        );
+    const resultats = plants.filter((plant) =>
+        plant.name.toLowerCase().includes(recherche) ||
+        plant.scientificName.toLowerCase().includes(recherche)
+    );
 
-        plantsList.textContent = "";
+    plantsList.textContent = "";
 
-        updateDashboard(resultats);
-
-        if (resultats.length === 0) {
-            plantsList.textContent = "Aucune plante trouvée.";
-            return;
-        }
-
-        resultats.forEach(plant => {
-            displayPlant(plant);
-        });
-
-    } catch (error) {
-        console.error("Erreur lors de la recherche :", error);
-        plantsList.textContent = "Une erreur est survenue lors de la recherche.";
+    if (resultats.length === 0) {
+        plantsList.textContent = "Aucune plante trouvée.";
+        return;
     }
+
+    resultats.forEach((plant) => {
+        displayPlant(plant);
+    });
 }
 
 
