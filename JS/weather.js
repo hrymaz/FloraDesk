@@ -12,12 +12,21 @@ async function meteo() {
 
   const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ville)}&count=1&language=fr&format=json&countryCode=MA`;
   try {
+    resalet.textContent = "Chargement...";
+    
     const response = await fetch(url);
     if (!response.ok) {
       throw new Error(`HTTP error!`);
     }
     const data = await response.json();
     console.log(data);
+    
+   
+    
+    if(!data.results || data.results.length === 0 ){
+      resalet.textContent = "Ville introuvable. Veuillez saisir une ville valide."; 
+      return ; 
+    }
 
     const latitude = data.results[0].latitude;
     const longitude = data.results[0].longitude;
@@ -51,6 +60,7 @@ async function meteo() {
 
   } catch (error) {
     console.error("Fetch failed:", error.message);
+    resalet.textContent = "Une erreur est survenue. Veuillez réessayer." ; 
   }
 }
 
