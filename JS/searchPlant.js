@@ -21,7 +21,6 @@ function searchPlants(plants, valeur, displayPlant, plantsList) {
 
 
 function filterPlants(plants, category, plantsList, displayPlant, updateDashboard) {
-    try {
         const resultats = plants.filter(plant =>
             category === "" || plant.category === category
         );
@@ -38,11 +37,6 @@ function filterPlants(plants, category, plantsList, displayPlant, updateDashboar
         resultats.forEach(plant => {
             displayPlant(plant);
         });
-
-    } catch (error) {
-        console.error("Erreur lors du filtrage :", error);
-        plantsList.textContent = "Une erreur est survenue lors du filtrage.";
-    }
 }
 
 
