@@ -7,7 +7,7 @@ export function updateTotalPlants(plants) {
 }
 export function updateTotalQuantity(plants) {
     const total = plants.reduce((sum , plant) => {
-            return sum + Number(plant.quantity)
+            return sum + Number(plant.quantity) 
     }, 0) ; 
     totalQuantity.textContent = total ; 
 }
